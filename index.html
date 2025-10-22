@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-orange-100 to-yellow-50 min-h-screen flex items-center justify-center font-sans p-4"
+  >
+    <!-- STARTSIDA -->
+    <div
+      id="start-view"
+      class="view active text-center bg-white p-10 rounded-2xl shadow-lg w-full max-w-md"
+    >
+      <h1 class="text-4xl font-bold text-orange-600 mb-4">F1 Quiz App</h1>
+      <p class="text-gray-600 mb-8">Testa dina kunskaper om F1!</p>
+      <button
+        id="start-btn"
+        class="bg-orange-500 text-white px-8 py-3 rounded-lg font-medium hover:bg-orange-600 transition w-full">
+        Starta Quiz
+      </button>
+    </div>
+
+    <!-- QUIZSIDA -->
+    <div
+      id="quiz-view"
+      class="view bg-white p-10 rounded-2xl shadow-lg w-full max-w-2xl"
+    >
+      <div class="flex justify-between mb-4 text-sm text-gray-600">
+        <div id="question-number">Fråga 1 av 15</div>
+        <div id="timer" class="font-bold text-orange-600 text-lg">
+          Timer: 10s
+        </div>
+        <div id="score-display">Poäng: 0</div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+        <div class="w-full bg-gray-700 rounded-full h-2.5 mb-6">
+          <div
+            id="progress-bar"
+            class="bg-red-500 h-2.5 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        id="category"
+        class="text-orange-500 uppercase font-semibold tracking-wide mb-2"
+      >
+        Kategori
+      </div>
+      <h2 id="question-text" class="text-2xl font-semibold mb-6">
+        Frågan visas här
+      </h2>
+
+      <div id="options-container" class="grid grid-cols-1 gap-3 mb-6"></div>
+
+      <div
+        id="feedback"
+        class="hidden text-center text-lg font-semibold mb-6 transition"
+      >
+        <!-- Feedback -->
+      </div>
+
+      <button
+        id="next-btn"
+        class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition w-full font-medium"
+      >
+        Nästa fråga
+      </button>
+    </div>
+
+    <!-- RESULTATSIDA -->
+    <div
+      id="result-view"
+      class="view bg-white p-10 rounded-2xl shadow-lg text-center w-full max-w-md"
+    >
+      <h2 class="text-3xl font-bold text-green-600 mb-6">Quiz slutförd!</h2>
+
+      <div id="score-container" class="mb-6">
+        <p class="text-gray-500">Din poäng:</p>
+        <p id="final-score" class="text-3xl font-bold text-gray-800">0/15</p>
+        <p id="percentage" class="text-2xl text-gray-700 mt-1">0%</p>
+      </div>
+
+      <p id="feedback-message" class="mb-6 text-gray-700"></p>
+
+      <button
+        id="restart-btn"
+        class="bg-orange-500 text-white px-8 py-3 rounded-lg font-medium hover:bg-orange-600 transition w-full"
+      >
+        Starta om
+      </button>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
